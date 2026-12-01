@@ -17,7 +17,7 @@ RUN npm run build
 RUN node -e "const p=require('./package.json');require('fs').writeFileSync('dist/info.json',JSON.stringify({name:p.name,version:p.version,builtAt:new Date().toISOString()}))"
 
 # Create production image
-FROM nginx:1.31.8-alpine AS deploy
+FROM nginx:1.31.10-alpine AS deploy
 
 # So that a registry page says what this is, who maintains it and under what licence.
 LABEL org.opencontainers.image.title="Nyxiontech PDF Tools" \
