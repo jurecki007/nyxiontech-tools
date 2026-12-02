@@ -17,7 +17,9 @@ function loyaltyLink(lang: Lang): string {
   const pl = lang === 'pl';
   const href = `https://loyalty.nyxiontech.com/${pl ? 'pl' : 'en'}`;
   const text = pl ? 'Karta lojalnościowa w Apple i Google Wallet' : 'Loyalty Wallet: stamp cards for Apple & Google Wallet';
-  return `<a href="${href}" hreflang="${pl ? 'pl' : 'en'}">${text}</a>`;
+  // No hreflang: the link is always in the page's own language, and guide pages
+  // (one language only) must carry no hreflang at all (tests/e2e/routing.spec.ts).
+  return `<a href="${href}">${text}</a>`;
 }
 const WEBSITE_ID = `${SITE}/#website`;
 const REPO = 'https://github.com/jurecki007/nyxiontech-tools';
