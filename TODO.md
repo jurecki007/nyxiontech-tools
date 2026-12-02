@@ -1,6 +1,6 @@
 # TODO
 
-Where the project stands and what is left. Last updated 2026-11-12.
+Where the project stands and what is left. Last updated 2026-12-02.
 
 ## Status
 
@@ -34,6 +34,14 @@ Steps for the owner:
 
 - [x] The draft release's `latest.json` gets API asset URLs that installed apps can't download. Fixed by `scripts/fix-latest-json.mjs`, run locally before publishing (README → Releasing, step 5). Local on purpose: no extra GitHub Actions minutes.
 - [ ] Desktop smoke tests don't work on GitHub's Windows runners: the app starts, but WebView2 never opens the remote-debugging port. They run with `continue-on-error`. Until this is fixed, run `npm run test:desktop` locally before tagging (see README → Releasing).
+
+## From user feedback
+
+Ideas from comments on the Reddit launch posts (2026-12-02).
+
+- [ ] Test compress and merge on big files (100+ pages, scanned PDFs). If the page freezes, move the heavy work into a Web Worker.
+- [ ] Show a progress bar for long compress and merge jobs.
+- [ ] Add a short "What happens to your files" note on the page (everything stays in the browser, nothing is uploaded).
 
 ## Later / optional
 
