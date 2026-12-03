@@ -45,6 +45,20 @@ export function PageView(props: Props) {
     return renderPage(source, page.index, rotation, zoom, canvasRef.current);
   }, [source, page.index, rotation, zoom]);
 
+  // While something is being dragged, a touch must not also scroll the page.
+  // touch-action: none on the overlay is not enough on every mobile browser
+  // (iOS Safari can still start a scroll), so block touchmove by hand. React
+  // registers touch listeners as passive, hence the native one.
+  useEffect(() => {
+    const svg = svgRef.current;
+    if (!svg) return;
+    const block = (e: TouchEvent) => {
+      if (drag.current) e.preventDefault();
+    };
+    svg.addEventListener('touchmove', block, { passive: false });
+    return () => svg.removeEventListener('touchmove', block);
+  }, []);
+
   const point = (e: { clientX: number; clientY: number }) => {
     const r = svgRef.current!.getBoundingClientRect();
     return { x: (e.clientX - r.left) / zoom, y: (e.clientY - r.top) / zoom };

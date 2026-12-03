@@ -93,6 +93,38 @@ test.describe('editor', () => {
     expect(doc.getPage(0).node.Resources()?.lookup(PDFName.of('XObject'))).toBeTruthy();
   });
 
+  test('dragging a placed signature with a finger moves it and does not scroll the page', async ({ browser }) => {
+    // Feedback from a phone user: dragging the signature fought with page scrolling.
+    const context = await browser.newContext({ hasTouch: true, viewport: { width: 400, height: 800 } });
+    const page = await context.newPage();
+    await openEditor(page, 'sign');
+    const dialog = page.getByRole('dialog', { name: 'Add signature' });
+    await dialog.getByRole('button', { name: 'Type' }).click();
+    await dialog.getByPlaceholder('Your name').fill('Jan Kowalski');
+    await dialog.getByRole('button', { name: 'Insert signature' }).click();
+    const sig = page.locator('.overlay image').first();
+    await expect(sig).toBeVisible();
+    await sig.scrollIntoViewIfNeeded();
+
+    const scrollTops = () =>
+      page.evaluate(() => [document.scrollingElement!.scrollTop, ...[...document.querySelectorAll('*')].filter((e) => e.scrollHeight > e.clientHeight + 1).map((e) => e.scrollTop)]);
+    const before = await scrollTops();
+    const box = (await sig.boundingBox())!;
+    const x = box.x + box.width / 2;
+    const y = box.y + box.height / 2;
+
+    const cdp = await context.newCDPSession(page);
+    const touch = (type: string, points: { x: number; y: number }[]) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: points });
+    await touch('touchStart', [{ x, y }]);
+    for (let i = 1; i <= 10; i++) await touch('touchMove', [{ x, y: y + i * 8 }]);
+    await touch('touchEnd', []);
+
+    const after = (await sig.boundingBox())!;
+    expect(after.y - box.y).toBeGreaterThan(40);
+    expect(await scrollTops()).toEqual(before);
+    await context.close();
+  });
+
   test('work is autosaved and shown under Recent documents', async ({ page }) => {
     await openEditor(page);
     await page.locator('.snippet').first().click();

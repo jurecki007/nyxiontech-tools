@@ -1,6 +1,6 @@
 # TODO
 
-Where the project stands and what is left. Last updated 2026-12-02.
+Where the project stands and what is left. Last updated 2026-12-03.
 
 ## Status
 
@@ -42,6 +42,7 @@ Ideas from comments on the Reddit launch posts (2026-12-02).
 - [ ] Test compress and merge on big files (100+ pages, scanned PDFs). If the page freezes, move the heavy work into a Web Worker.
 - [ ] Show a progress bar for long compress and merge jobs.
 - [ ] Add a short "What happens to your files" note on the page (everything stays in the browser, nothing is uploaded).
+- [x] Mobile: dragging the signature box fought with touch scrolling. Page scrolling is now blocked while an element is being dragged (PageView), covered by an e2e touch test.
 
 ## Later / optional
 
