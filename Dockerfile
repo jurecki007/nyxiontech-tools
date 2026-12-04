@@ -1,7 +1,7 @@
 # The site is static, so the build output is the same files whatever the target
 # architecture: build once natively and let only the nginx layer differ per platform.
 # The deploy stage runs no commands, so a linux/arm64 image needs no emulation.
-FROM --platform=$BUILDPLATFORM node:26.13.0-alpine AS builder
+FROM --platform=$BUILDPLATFORM node:26.13.1-alpine AS builder
 
 # Reduce npm log spam and colour during install
 ENV NPM_CONFIG_LOGLEVEL=warn
